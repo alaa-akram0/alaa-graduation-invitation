@@ -1,0 +1,1500 @@
+/* =====================================
+   DESIGN SYSTEM
+===================================== */
+
+:root {
+
+    --background: #F8F2F7;
+
+    --surface: #FCF8FB;
+
+    --primary: #B58BB4;
+
+    --primary-dark: #80627F;
+
+    --secondary: #D7B8D5;
+
+    --accent: #E7D7E6;
+
+    --text: #463747;
+
+    --text-light: #796879;
+
+    --border: #D9C5D8;
+
+    --white: #FFFFFF;
+
+}
+
+
+/* =====================================
+   RESET
+===================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family:
+        "Noto Kufi Arabic",
+        sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================
+   SECTIONS
+===================================== */
+
+section {
+
+    position: relative;
+
+    background: var(--background);
+
+    overflow: hidden;
+
+}
+
+
+.container {
+
+    width: min(
+        1100px,
+        calc(100% - 40px)
+    );
+
+    margin: 0 auto;
+
+}
+
+
+.section-label {
+
+    margin-bottom: 24px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 15px;
+
+    letter-spacing: 4px;
+
+    color: var(--primary-dark);
+
+}
+
+
+/* =====================================
+   REVEAL
+===================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+
+}
+
+
+.reveal.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+
+    min-height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background: var(--background);
+
+}
+
+
+.hero-pattern {
+
+    position: absolute;
+
+    inset: 20px;
+
+    border:
+        1px solid
+        rgba(181, 139, 180, 0.45);
+
+    pointer-events: none;
+
+}
+
+
+.hero-pattern::before,
+.hero-pattern::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 70px;
+
+    height: 70px;
+
+    border:
+        1px solid
+        var(--secondary);
+
+}
+
+
+.hero-pattern::before {
+
+    top: -1px;
+
+    right: -1px;
+
+    border-left: 0;
+
+    border-bottom: 0;
+
+}
+
+
+.hero-pattern::after {
+
+    bottom: -1px;
+
+    left: -1px;
+
+    border-right: 0;
+
+    border-top: 0;
+
+}
+
+
+.hero-decoration {
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    border:
+        1px solid
+        rgba(181, 139, 180, 0.16);
+
+    border-radius: 50%;
+
+}
+
+
+.hero-decoration-one {
+
+    top: 8%;
+
+    right: -80px;
+
+}
+
+
+.hero-decoration-two {
+
+    bottom: 8%;
+
+    left: -80px;
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    padding: 70px 20px;
+
+}
+
+
+.hero-eyebrow {
+
+    margin-bottom: 28px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 15px;
+
+    letter-spacing: 5px;
+
+    color: var(--primary-dark);
+
+}
+
+
+.hero-icon {
+
+    width: 78px;
+
+    height: 78px;
+
+    margin: 0 auto 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--primary);
+
+    border-radius: 50%;
+
+    color: var(--primary-dark);
+
+    background:
+        rgba(255, 255, 255, 0.35);
+
+    font-size: 30px;
+
+    animation:
+        floatingIcon 4s ease-in-out infinite;
+
+}
+
+
+@keyframes floatingIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+}
+
+
+.hero-name {
+
+    margin: 0;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(80px, 12vw, 145px);
+
+    line-height: 0.9;
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.hero-major {
+
+    margin-top: 28px;
+
+    margin-bottom: 5px;
+
+    font-size: 19px;
+
+    font-weight: 500;
+
+    color: var(--text);
+
+}
+
+
+.hero-university {
+
+    font-size: 14px;
+
+    color: var(--text-light);
+
+}
+
+
+.hero-divider {
+
+    width: 65px;
+
+    height: 1px;
+
+    margin: 32px auto;
+
+    background: var(--secondary);
+
+}
+
+
+.hero-date {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    direction: ltr;
+
+}
+
+
+.hero-date > span {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 60px;
+
+    line-height: 1;
+
+    color: var(--primary-dark);
+
+}
+
+
+.hero-date > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    text-align: left;
+
+}
+
+
+.hero-date small {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    color: var(--primary);
+
+}
+
+
+.hero-date strong {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    color: var(--text);
+
+}
+
+
+.hero-time {
+
+    margin-top: 20px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 23px;
+
+    color: var(--primary-dark);
+
+}
+
+
+.hero-scroll {
+
+    margin-top: 60px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 11px;
+
+    color: var(--text-light);
+
+}
+
+
+.hero-scroll i {
+
+    color: var(--primary);
+
+    animation:
+        scrollArrow 1.7s ease-in-out infinite;
+
+}
+
+
+@keyframes scrollArrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+
+}
+
+
+/* =====================================
+   INVITATION
+===================================== */
+
+.invitation-section {
+
+    padding: 150px 0;
+
+    text-align: center;
+
+}
+
+
+.invitation-content {
+
+    max-width: 720px;
+
+    margin: auto;
+
+}
+
+
+.invitation-content h2 {
+
+    margin-bottom: 30px;
+
+    font-size:
+        clamp(29px, 5vw, 45px);
+
+    line-height: 1.9;
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.invitation-text {
+
+    font-size: 17px;
+
+    line-height: 2.3;
+
+    color: var(--text);
+
+}
+
+
+.invitation-divider {
+
+    width: 55px;
+
+    height: 1px;
+
+    margin: 40px auto;
+
+    background: var(--secondary);
+
+}
+
+
+.invitation-degree {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 23px;
+
+    color: var(--primary-dark);
+
+}
+
+
+.invitation-university {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 18px;
+
+    color: var(--text-light);
+
+}
+
+
+/* =====================================
+   GRADUATE
+===================================== */
+
+.graduate-section {
+
+    padding: 140px 0;
+
+    text-align: center;
+
+}
+
+
+.graduate-content {
+
+    max-width: 650px;
+
+    margin: auto;
+
+}
+
+
+.graduate-content h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(80px, 12vw, 130px);
+
+    line-height: 0.9;
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.graduate-line {
+
+    width: 55px;
+
+    height: 1px;
+
+    margin: 30px auto;
+
+    background: var(--secondary);
+
+}
+
+
+.graduate-degree {
+
+    font-size: 19px;
+
+    color: var(--text);
+
+}
+
+
+.graduate-major {
+
+    margin-top: 10px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 21px;
+
+    color: var(--primary);
+
+}
+
+
+.graduate-university {
+
+    margin-top: 4px;
+
+    color: var(--text-light);
+
+}
+
+
+/* =====================================
+   DATE
+===================================== */
+
+.date-section {
+
+    padding: 140px 0;
+
+    text-align: center;
+
+}
+
+
+.date-content {
+
+    max-width: 600px;
+
+    margin: auto;
+
+}
+
+
+.date-day {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 17px;
+
+    letter-spacing: 5px;
+
+    color: var(--primary);
+
+}
+
+
+.big-date {
+
+    margin: 25px 0;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(140px, 20vw, 220px);
+
+    line-height: 0.75;
+
+    color: var(--primary-dark);
+
+}
+
+
+.date-month {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 25px;
+
+    letter-spacing: 5px;
+
+    color: var(--text);
+
+}
+
+
+.date-divider {
+
+    width: 1px;
+
+    height: 55px;
+
+    margin: 35px auto;
+
+    background: var(--secondary);
+
+}
+
+
+.date-time {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 28px;
+
+    color: var(--primary-dark);
+
+}
+
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+.countdown-section {
+
+    padding: 120px 0;
+
+    text-align: center;
+
+}
+
+
+.countdown-content h2 {
+
+    margin-bottom: 45px;
+
+    font-size: 30px;
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+/*
+   IMPORTANT
+
+   الصفحة RTL
+
+   لكن countdown نفسه LTR
+   حتى يكون الترتيب:
+
+   يوم → ساعة → دقيقة → ثانية
+*/
+
+.countdown {
+
+    display: flex;
+
+    flex-direction: row;
+
+    direction: ltr;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.countdown-box {
+
+    width: 120px;
+
+    min-height: 145px;
+
+    padding: 25px 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 18px;
+
+    background:
+        var(--surface);
+
+    box-shadow:
+        0 8px 25px
+        rgba(128, 98, 127, 0.08);
+
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+
+    direction: rtl;
+
+    text-align: center;
+
+}
+
+
+.countdown-box:hover {
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(128, 98, 127, 0.13);
+
+}
+
+
+.countdown-box span {
+
+    display: block;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 52px;
+
+    line-height: 1;
+
+    color: var(--primary-dark);
+
+}
+
+
+.countdown-box small {
+
+    display: block;
+
+    margin-top: 12px;
+
+    font-family:
+        "Noto Kufi Arabic",
+        sans-serif;
+
+    font-size: 12px;
+
+    color: var(--text-light);
+
+}
+
+
+/* =====================================
+   VENUE
+===================================== */
+
+.venue-section {
+
+    padding: 140px 0;
+
+    text-align: center;
+
+}
+
+
+.venue-content {
+
+    max-width: 600px;
+
+    margin: auto;
+
+}
+
+
+.venue-circle {
+
+    width: 72px;
+
+    height: 72px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--secondary);
+
+    border-radius: 50%;
+
+    color: var(--primary-dark);
+
+    background: var(--accent);
+
+    font-size: 28px;
+
+}
+
+
+.venue-content h2 {
+
+    margin-bottom: 20px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 70px;
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.venue-content p {
+
+    margin: 5px 0;
+
+    color: var(--text);
+
+}
+
+
+.location-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+    padding: 13px 28px;
+
+    border:
+        1px solid
+        var(--primary);
+
+    border-radius: 30px;
+
+    color: var(--primary-dark);
+
+    background: transparent;
+
+    text-decoration: none;
+
+    transition:
+        all 0.4s ease;
+
+}
+
+
+.location-button:hover {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+}
+
+
+/* =====================================
+   RSVP
+===================================== */
+
+.rsvp-section {
+
+    padding: 130px 0;
+
+    text-align: center;
+
+}
+
+
+.rsvp-card {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 65px 30px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 28px;
+
+    background: var(--surface);
+
+    box-shadow:
+        0 15px 45px
+        rgba(128, 98, 127, 0.09);
+
+}
+
+
+.rsvp-content h2 {
+
+    margin-bottom: 25px;
+
+    font-size:
+        clamp(38px, 6vw, 55px);
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.rsvp-text {
+
+    max-width: 550px;
+
+    margin: auto;
+
+    line-height: 2.2;
+
+    color: var(--text);
+
+}
+
+
+.rsvp-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+    padding: 14px 32px;
+
+    border-radius: 30px;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    transition:
+        all 0.4s ease;
+
+}
+
+
+.rsvp-button:hover {
+
+    background: var(--primary-dark);
+
+    color: var(--white);
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(128, 98, 127, 0.2);
+
+}
+
+
+/* =====================================
+   CLOSING
+===================================== */
+
+.closing-section {
+
+    padding: 140px 0;
+
+    text-align: center;
+
+}
+
+
+.closing-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--secondary);
+
+    border-radius: 50%;
+
+    color: var(--primary-dark);
+
+    background: var(--accent);
+
+    font-size: 27px;
+
+}
+
+
+.closing-content h2 {
+
+    margin:
+        28px 0 18px;
+
+    font-size:
+        clamp(40px, 7vw, 60px);
+
+    font-weight: 500;
+
+    color: var(--primary-dark);
+
+}
+
+
+.closing-content p {
+
+    color: var(--text-light);
+
+}
+
+
+.closing-line {
+
+    width: 55px;
+
+    height: 1px;
+
+    margin: 30px auto;
+
+    background: var(--secondary);
+
+}
+
+
+.closing-name {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 48px;
+
+    color: var(--primary-dark);
+
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+
+
+    .container {
+
+        width:
+            calc(100% - 30px);
+
+    }
+
+
+    .hero-pattern {
+
+        inset: 14px;
+
+    }
+
+
+    .hero-content {
+
+        padding:
+            60px 15px;
+
+    }
+
+
+    .hero-name {
+
+        font-size: 78px;
+
+    }
+
+
+    .hero-eyebrow {
+
+        font-size: 12px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .hero-major {
+
+        font-size: 16px;
+
+    }
+
+
+    .hero-date > span {
+
+        font-size: 48px;
+
+    }
+
+
+    .hero-date small {
+
+        font-size: 11px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .hero-date strong {
+
+        font-size: 17px;
+
+    }
+
+
+    .invitation-section,
+    .graduate-section,
+    .date-section,
+    .venue-section,
+    .closing-section {
+
+        padding:
+            100px 0;
+
+    }
+
+
+    .countdown-section,
+    .rsvp-section {
+
+        padding:
+            90px 0;
+
+    }
+
+
+    .invitation-content h2 {
+
+        font-size: 28px;
+
+    }
+
+
+    .invitation-text {
+
+        font-size: 15px;
+
+    }
+
+
+    .graduate-content h2 {
+
+        font-size: 90px;
+
+    }
+
+
+    .big-date {
+
+        font-size: 155px;
+
+    }
+
+
+    .venue-content h2 {
+
+        font-size: 55px;
+
+    }
+
+
+    /*
+
+       Mobile countdown
+
+       يظل الترتيب:
+
+       يوم
+       ساعة
+       دقيقة
+       ثانية
+
+       لكن كل صف يحتوي عنصرين
+
+    */
+
+    .countdown {
+
+        gap: 10px;
+
+    }
+
+
+    .countdown-box {
+
+        width:
+            calc(50% - 10px);
+
+        min-height: 130px;
+
+    }
+
+
+    .countdown-box span {
+
+        font-size: 46px;
+
+    }
+
+
+    .rsvp-card {
+
+        padding:
+            50px 22px;
+
+        border-radius:
+            22px;
+
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 420px) {
+
+
+    .hero-name {
+
+        font-size:
+            68px;
+
+    }
+
+
+    .hero-date {
+
+        gap:
+            12px;
+
+    }
+
+
+    .hero-date > span {
+
+        font-size:
+            43px;
+
+    }
+
+
+    .hero-date strong {
+
+        font-size:
+            15px;
+
+    }
+
+
+    .countdown {
+
+        gap:
+            8px;
+
+    }
+
+
+    .countdown-box {
+
+        width:
+            calc(50% - 8px);
+
+        min-height:
+            120px;
+
+        padding:
+            20px 10px;
+
+    }
+
+
+    .countdown-box span {
+
+        font-size:
+            40px;
+
+    }
+
+
+    .countdown-box small {
+
+        font-size:
+            10px;
+
+    }
+
+}
